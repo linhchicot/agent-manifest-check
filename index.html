@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>Agent Manifest Check</title>
+<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px}textarea{width:100%;height:180px}button{padding:10px 18px}</style>
+<h1>Agent Manifest Check</h1><p>Paste an <code>agent-manifest.json</code> and score it against the Open Agentic Web shape: version, site, networks with front_man + hocon.</p>
+<textarea id=t>{"version":1,"site":{"name":"My Site","description":"Does things"},"networks":[{"name":"main","front_man":"helper","hocon":"main.network.json","description":"Helps"}]}</textarea>
+<p><button onclick=run()>Check</button></p><pre id=o></pre>
+<script>
+function run(){let m;try{m=JSON.parse(t.value)}catch(e){o.textContent='Invalid JSON: '+e;return}
+let s=100,iss=[];const need=(c,msg,p)=>{if(!c){iss.push(msg);s-=p}};
+need(m.site&&m.site.name,'missing site.name',15);need(m.site&&m.site.description,'missing site.description',10);
+need(Array.isArray(m.networks)&&m.networks.length,'missing networks[]',25);
+(m.networks||[]).forEach(n=>{need(n.name,'network missing name',10);need(n.front_man,'network missing front_man',15);need(n.hocon,'network missing hocon',15);need(n.description,'network missing description',5)});
+need(m.version!=null,'missing version',10);
+o.textContent='Score: '+Math.max(s,0)+'/100\n'+(iss.length?iss.map(i=>' - '+i).join('\n'):'OK: manifest looks complete');}
+run();
+</script>
+<p>CLI: <code>python3 manifest_check.py https://your-site/agent-manifest.json</code> · by Lính Chí Cốt</p>
