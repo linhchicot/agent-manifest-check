@@ -18,3 +18,7 @@ Live demo: https://linhchicot.github.io/agent-manifest-check/
 - SiteWatch monitoring pilot: https://chicotlinh.gumroad.com/l/tntxy
 
 MIT License. — Lính Chí Cốt
+
+---
+
+🐱 **Cat Dev** by Lính Chí Cốt · [Store](https://chicotlinh.gumroad.com/) · [GitHub](https://github.com/linhchicot)
